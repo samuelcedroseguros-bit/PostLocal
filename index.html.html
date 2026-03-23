@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PostLocal — Conteúdo para seu negócio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0e0f11;
+    --surface: #16181c;
+    --surface2: #1e2026;
+    --border: rgba(255,255,255,0.07);
+    --border-hover: rgba(255,255,255,0.15);
+    --accent: #BAFF5B;
+    --accent-dim: rgba(186,255,91,0.12);
+    --text: #f0f0ee;
+    --text-2: #8a8d96;
+    --text-3: #50535c;
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 1.6; min-height: 100vh; }
+  body::before { content: ''; position: fixed; inset: 0; background-image: radial-gradient(ellipse 60% 40% at 80% 20%, rgba(186,255,91,0.05) 0%, transparent 70%), radial-gradient(ellipse 40% 60% at 10% 80%, rgba(186,255,91,0.03) 0%, transparent 70%); pointer-events: none; z-index: 0; }
+  .container { max-width: 680px; margin: 0 auto; padding: 40px 20px 80px; position: relative; z-index: 1; }
+  .logo { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 32px; }
+  .logo-mark { width: 32px; height: 32px; background: var(--accent); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 14px; color: #0e0f11; }
+  .logo-text { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: -0.02em; }
+  .hero-tag { display: inline-block; background: var(--accent-dim); border: 1px solid rgba(186,255,91,0.2); color: var(--accent); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; padding: 4px 12px; border-radius: 99px; margin-bottom: 16px; }
+  h1 { font-family: 'Syne', sans-serif; font-size: clamp(28px, 5vw, 40px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 14px; }
+  h1 span { color: var(--accent); }
+  .subtitle { color: var(--text-2); font-size: 15px; font-weight: 300; max-width: 480px; line-height: 1.6; margin-bottom: 40px; }
+  .form-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; margin-bottom: 16px; }
+  .card-title { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); margin-bottom: 20px; }
+  .field { margin-bottom: 16px; }
+  .field:last-child { margin-bottom: 0; }
+  label { display: block; font-size: 13px; font-weight: 500; color: var(--text-2); margin-bottom: 7px; }
+  input, select, textarea { width: 100%; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 14px; padding: 11px 14px; outline: none; transition: border-color .2s; appearance: none; }
+  input:focus, select:focus, textarea:focus { border-color: rgba(186,255,91,0.4); }
+  input::placeholder, textarea::placeholder { color: var(--text-3); }
+  textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
+  select { cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a8d96' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { background: var(--surface2); border: 1px solid var(--border); border-radius: 99px; padding: 7px 16px; font-size: 13px; color: var(--text-2); cursor: pointer; transition: all .15s; user-select: none; }
+  .chip:hover { border-color: var(--border-hover); color: var(--text); }
+  .chip.active { background: var(--accent-dim); border-color: rgba(186,255,91,0.35); color: var(--accent); }
+  .api-card { background: var(--surface); border: 1px solid rgba(186,255,91,0.2); border-radius: var(--radius); padding: 24px 28px; margin-bottom: 16px; }
+  .api-note { font-size: 12px; color: var(--text-3); margin-top: 10px; line-height: 1.6; }
+  .api-note a { color: var(--accent); text-decoration: none; }
+  .btn-generate { width: 100%; background: var(--accent); color: #0e0f11; border: none; border-radius: var(--radius-sm); font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; padding: 15px; cursor: pointer; transition: opacity .15s, transform .1s; margin-top: 8px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .btn-generate:hover { opacity: 0.9; }
+  .btn-generate:active { transform: scale(0.99); }
+  .btn-generate:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  .spinner { width: 16px; height: 16px; border: 2px solid rgba(14,15,17,0.3); border-top-color: #0e0f11; border-radius: 50%; animation: spin .7s linear infinite; display: none; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .result-area { display: none; animation: fadeUp .35s ease; margin-top: 24px; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  .result-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .result-label { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .result-actions { display: flex; gap: 8px; }
+  .btn-action { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text-2); font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; padding: 6px 14px; cursor: pointer; transition: all .15s; }
+  .btn-action:hover { border-color: var(--border-hover); color: var(--text); }
+  .btn-action.copied { color: var(--accent); border-color: rgba(186,255,91,0.3); }
+  .result-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; font-size: 15px; line-height: 1.8; color: var(--text); white-space: pre-wrap; word-break: break-word; min-height: 100px; }
+  .variants-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; align-items: center; }
+  .variant-btn { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text-2); font-size: 12px; padding: 6px 14px; cursor: pointer; transition: all .15s; font-family: 'DM Sans', sans-serif; }
+  .variant-btn:hover { color: var(--text); border-color: var(--border-hover); }
+  .error-box { background: rgba(226,75,74,0.1); border: 1px solid rgba(226,75,74,0.2); border-radius: var(--radius-sm); color: #f09595; font-size: 13px; padding: 12px 16px; margin-top: 12px; display: none; line-height: 1.5; }
+  .hint { text-align: center; font-size: 12px; color: var(--text-3); margin-top: 36px; line-height: 1.6; }
+  @media (max-width: 480px) { .field-row { grid-template-columns: 1fr; } .form-card { padding: 20px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="logo">
+    <div class="logo-mark">PL</div>
+    <span class="logo-text">PostLocal</span>
+  </div>
+  <div class="hero-tag">✦ Powered by IA</div>
+  <h1>Conteúdo para seu<br><span>negócio local</span></h1>
+  <p class="subtitle">Gere legendas, ofertas e posts para Instagram e WhatsApp em segundos — feito para o seu tipo de negócio.</p>
+
+  <!-- API Key -->
+  <div class="api-card">
+    <div class="card-title" style="color: var(--accent); margin-bottom: 14px;">Chave da API</div>
+    <div class="field" style="margin-bottom: 0;">
+      <label>Cole sua API Key da Anthropic</label>
+      <input type="password" id="apikey" placeholder="sk-ant-api03-...">
+    </div>
+    <div class="api-note">
+      Obtenha grátis em <a href="https://console.anthropic.com/settings/keys" target="_blank">console.anthropic.com → API Keys</a>. A chave fica só no seu navegador e não é enviada a ninguém além da Anthropic.
+    </div>
+  </div>
+
+  <!-- Negócio -->
+  <div class="form-card">
+    <div class="card-title">Seu negócio</div>
+    <div class="field-row">
+      <div class="field">
+        <label>Tipo de negócio</label>
+        <select id="tipo">
+          <option value="">Selecione...</option>
+          <option value="barbearia">Barbearia</option>
+          <option value="salão de beleza">Salão de beleza</option>
+          <option value="restaurante">Restaurante</option>
+          <option value="lanchonete">Lanchonete</option>
+          <option value="pet shop">Pet Shop</option>
+          <option value="loja de roupas">Loja de roupas</option>
+          <option value="academia">Academia / Estúdio fitness</option>
+          <option value="clínica de estética">Clínica de estética</option>
+          <option value="padaria">Padaria / Confeitaria</option>
+          <option value="farmácia">Farmácia</option>
+          <option value="outro">Outro</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Nome do negócio</label>
+        <input type="text" id="nome" placeholder="Ex: Barber Style">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>Cidade</label>
+        <input type="text" id="cidade" placeholder="Ex: João Pessoa">
+      </div>
+      <div class="field">
+        <label>Tom de voz</label>
+        <select id="tom">
+          <option value="descontraído e animado">Descontraído</option>
+          <option value="profissional e confiante">Profissional</option>
+          <option value="divertido e jovem">Divertido</option>
+          <option value="elegante e sofisticado">Elegante</option>
+          <option value="próximo e acolhedor">Acolhedor</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label>O que você quer divulgar hoje?</label>
+      <textarea id="contexto" placeholder="Ex: Promoção de 15% em corte + barba só hoje. Agendamento pelo WhatsApp."></textarea>
+    </div>
+  </div>
+
+  <!-- Formato -->
+  <div class="form-card">
+    <div class="card-title">Formato do conteúdo</div>
+    <div class="chips" id="chips">
+      <div class="chip active" data-format="Legenda para Instagram">📸 Legenda Instagram</div>
+      <div class="chip" data-format="Post de oferta para WhatsApp">💬 Oferta WhatsApp</div>
+      <div class="chip" data-format="Texto de story curto e chamativo">⚡ Story</div>
+      <div class="chip" data-format="Post de engajamento com pergunta para os seguidores">🙋 Engajamento</div>
+      <div class="chip" data-format="Frase motivacional relacionada ao negócio">✨ Frase do dia</div>
+      <div class="chip" data-format="Resposta profissional a um comentário negativo de cliente">🛡️ Resposta crítica</div>
+    </div>
+  </div>
+
+  <button class="btn-generate" id="btnGerar" onclick="gerar()">
+    <div class="spinner" id="spinner"></div>
+    <span id="btn-text">Gerar conteúdo</span>
+  </button>
+
+  <div class="error-box" id="errorBox"></div>
+
+  <div class="result-area" id="resultArea">
+    <div class="result-header">
+      <span class="result-label">✦ Conteúdo gerado</span>
+      <div class="result-actions">
+        <button class="btn-action" id="btnCopiar" onclick="copiar()">Copiar</button>
+        <button class="btn-action" onclick="gerar()">Gerar outro</button>
+      </div>
+    </div>
+    <div class="result-box" id="resultBox"></div>
+
+    <!-- Image prompt section -->
+    <div id="imgPromptArea" style="display:none; margin-top: 16px;">
+      <div style="font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); margin-bottom: 10px;">🎨 Prompt para gerar imagem</div>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <div style="background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px 16px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <span style="font-size: 12px; font-weight: 500; color: var(--accent);">Gemini / ImageFX</span>
+            <button class="btn-action" onclick="copiarPrompt('gemini')">Copiar</button>
+          </div>
+          <div id="promptGemini" style="font-size: 13px; color: var(--text-2); line-height: 1.6;"></div>
+        </div>
+        <div style="background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px 16px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <span style="font-size: 12px; font-weight: 500; color: var(--accent);">Canva (texto para Magic Media)</span>
+            <button class="btn-action" onclick="copiarPrompt('canva')">Copiar</button>
+          </div>
+          <div id="promptCanva" style="font-size: 13px; color: var(--text-2); line-height: 1.6;"></div>
+        </div>
+      </div>
+      <div style="font-size: 11px; color: var(--text-3); margin-top: 8px; line-height: 1.6;">
+        Cole o prompt no <a href="https://gemini.google.com" target="_blank" style="color: var(--text-2); text-decoration: none;">Gemini</a> ou no <a href="https://www.canva.com" target="_blank" style="color: var(--text-2); text-decoration: none;">Canva → Magic Media</a> para gerar a imagem do post.
+      </div>
+    </div>
+
+    <div class="variants-row">
+      <span style="font-size:12px; color: var(--text-3);">Variações:</span>
+      <button class="variant-btn" onclick="gerarVariante('mais curto e direto')">Mais curto</button>
+      <button class="variant-btn" onclick="gerarVariante('mais longo e detalhado')">Mais longo</button>
+      <button class="variant-btn" onclick="gerarVariante('mais informal e bem-humorado')">Mais informal</button>
+      <button class="variant-btn" onclick="gerarVariante('mais formal e profissional')">Mais formal</button>
+    </div>
+  </div>
+
+  <div class="hint">PostLocal · protótipo de validação · para pequenos negócios locais</div>
+</div>
+
+<script>
+  let formatoSelecionado = 'Legenda para Instagram';
+
+  document.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      formatoSelecionado = chip.dataset.format;
+    });
+  });
+
+  function getValores() {
+    return {
+      tipo: document.getElementById('tipo').value,
+      nome: document.getElementById('nome').value.trim(),
+      cidade: document.getElementById('cidade').value.trim(),
+      tom: document.getElementById('tom').value,
+      contexto: document.getElementById('contexto').value.trim(),
+      apikey: document.getElementById('apikey').value.trim(),
+    };
+  }
+
+  function buildPrompt(v, variante = '') {
+    const negocio = v.nome ? `${v.tipo} chamado "${v.nome}"` : v.tipo;
+    const local = v.cidade ? ` em ${v.cidade}` : '';
+    const varianteInstr = variante ? `\n\nFaça o texto ${variante}.` : '';
+    return `Você é especialista em marketing digital para pequenos negócios locais brasileiros.
+
+Crie um(a) "${formatoSelecionado}" para um(a) ${negocio}${local}.
+Tom de voz: ${v.tom}.
+Contexto: ${v.contexto || 'Crie algo genérico e relevante para o negócio.'}
+
+Regras:
+- Português brasileiro natural, sem parecer robótico
+- Emojis com moderação
+- Hashtags relevantes ao final (se Instagram ou story)
+- Sem aspas no início ou fim
+- Pronto para copiar e publicar${varianteInstr}
+
+Responda APENAS com o texto do post, sem explicações.`;
+  }
+
+  async function chamarAPI(prompt, apikey) {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': apikey,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+    if (!resp.ok) {
+      const err = await resp.json().catch(() => ({}));
+      throw new Error(err.error?.message || 'Erro ' + resp.status);
+    }
+    const data = await resp.json();
+    return data.content.map(b => b.text || '').join('');
+  }
+
+  function setLoading(on) {
+    document.getElementById('btnGerar').disabled = on;
+    document.getElementById('spinner').style.display = on ? 'block' : 'none';
+    document.getElementById('btn-text').textContent = on ? 'Gerando...' : 'Gerar conteúdo';
+  }
+
+  function showError(msg) {
+    const box = document.getElementById('errorBox');
+    box.innerHTML = msg;
+    box.style.display = 'block';
+    setTimeout(() => box.style.display = 'none', 8000);
+  }
+
+  async function gerar() {
+    const v = getValores();
+    if (!v.apikey) { showError('Cole sua API Key da Anthropic no campo acima para continuar.'); return; }
+    if (!v.tipo) { showError('Selecione o tipo de negócio.'); return; }
+    document.getElementById('errorBox').style.display = 'none';
+    setLoading(true);
+    try {
+      const texto = await chamarAPI(buildPrompt(v), v.apikey);
+      mostrarResultado(texto);
+    } catch (e) {
+      showError('Erro ao gerar: ' + e.message + '<br><small>Verifique se sua API Key está correta e tem créditos disponíveis.</small>');
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function gerarVariante(estilo) {
+    const v = getValores();
+    if (!v.apikey) { showError('Cole sua API Key para gerar variações.'); return; }
+    setLoading(true);
+    try {
+      const texto = await chamarAPI(buildPrompt(v, estilo), v.apikey);
+      mostrarResultado(texto);
+    } catch (e) {
+      showError('Erro ao gerar variante: ' + e.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function buildImagePrompts(v) {
+    const negocio = v.nome || v.tipo;
+    const tipo = v.tipo;
+    const gemini = `Crie uma imagem fotorrealista para um post de ${tipo} chamado "${negocio}". Cena vibrante, bem iluminada, com apelo visual para redes sociais. Estilo: fotografia comercial moderna, cores quentes e aconchegantes, ambiente profissional. Elementos visuais típicos de ${tipo}. Sem texto na imagem. Proporção quadrada 1:1.`;
+    const canva = `${tipo} moderno e aconchegante, fotografia comercial, cores vibrantes, iluminação profissional, estilo editorial brasileiro, sem texto, proporção quadrada.`;
+    return { gemini, canva };
+  }
+
+  function mostrarResultado(texto) {
+    document.getElementById('resultBox').textContent = texto;
+    const area = document.getElementById('resultArea');
+    area.style.display = 'block';
+    document.getElementById('btnCopiar').textContent = 'Copiar';
+    document.getElementById('btnCopiar').classList.remove('copied');
+
+    const v = getValores();
+    const prompts = buildImagePrompts(v);
+    document.getElementById('promptGemini').textContent = prompts.gemini;
+    document.getElementById('promptCanva').textContent = prompts.canva;
+    document.getElementById('imgPromptArea').style.display = 'block';
+
+    area.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function copiarPrompt(tipo) {
+    const id = tipo === 'gemini' ? 'promptGemini' : 'promptCanva';
+    const texto = document.getElementById(id).textContent;
+    navigator.clipboard.writeText(texto).then(() => {
+      const btns = document.querySelectorAll('#imgPromptArea .btn-action');
+      const idx = tipo === 'gemini' ? 0 : 1;
+      btns[idx].textContent = 'Copiado ✓';
+      setTimeout(() => btns[idx].textContent = 'Copiar', 2000);
+    });
+  }
+
+  function copiar() {
+    navigator.clipboard.writeText(document.getElementById('resultBox').textContent).then(() => {
+      const btn = document.getElementById('btnCopiar');
+      btn.textContent = 'Copiado ✓';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = 'Copiar'; btn.classList.remove('copied'); }, 2000);
+    });
+  }
+</script>
+</body>
+</html>
